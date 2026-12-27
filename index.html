@@ -496,20 +496,20 @@
       background: #fff; border-right: 1px solid var(--line); color: var(--ink);
       backdrop-filter: none;
     }
-    .nav-wrap { width: 100%; height: 100%; margin: 0; padding: 26px 16px; display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
-    .brand { padding: 0 12px 24px; border-bottom: 1px solid var(--line); }
+    .nav-wrap { width: 100%; height: 100%; margin: 0; padding: 22px 16px 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+    .brand { padding: 0 12px 14px; border-bottom: 1px solid var(--line); }
     .brand-mark { display: none; }
     .brand-text strong { font-size: 21px; letter-spacing: -.03em; }
     .brand-text small { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
-    .nav-links, .nav-links.open { position: static; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; background: transparent; }
-    .nav-links::before { content: "学习导航"; padding: 0 14px 10px; color: #92989e; font-size: 11px; }
+    .nav-links, .nav-links.open { position: static; display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 0; padding: 0; background: transparent; }
+    .nav-links::before { content: "学习导航"; padding: 0 14px 8px; margin-top: 2px; color: #92989e; font-size: 11px; }
     .nav-links a { padding: 10px 14px; border: 0; border-radius: 6px; color: #545a61; font-size: 13px; }
     .nav-links a::after { display: none; }
     .nav-links a:hover { background: #f2f3f5; color: #17191c; }
     .nav-links a.active { background: #17191c; color: #fff; }
     .nav-links .nav-quiz { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink) !important; text-align: left; }
     .nav-links .nav-quiz.active { background: #17191c; color: #fff !important; }
-    .nav-wrap::after { content: "课程期末作业\A 交互式科普知识库"; white-space: pre; margin-top: auto; padding: 16px 14px 0; border-top: 1px solid var(--line); color: #8a9096; font-size: 11px; line-height: 1.8; }
+    .nav-wrap::after { display: none; content: none; }
     .menu-toggle { display: none; }
     main, .site-footer { margin-left: 232px; }
 
@@ -841,7 +841,7 @@
           <article class="concept-card reveal">
             <span class="card-index">PROPERTY / 01</span><span class="concept-tag">−e</span>
             <h3>电荷：让电流发生</h3>
-            <p>电压驱动电子定向运动，形成电流。传统 CMOS 器件通过控制电荷的流动与积累，实现开关和存储。</p>
+            <p>在电压作用下，电子定向运动形成电流；按通常约定，电流方向与电子运动方向相反。传统 CMOS 逻辑器件通过电荷流动与栅极电场控制开关，数据存储通常由 SRAM、DRAM、Flash 等存储器件完成。</p>
             <span class="concept-bottom">关键词：电场 · 电流 · 电容</span>
           </article>
           <article class="concept-card accent reveal">
@@ -917,7 +917,7 @@
           <div class="effect-copy">
             <span class="mini-label">TUNNELING MAGNETORESISTANCE</span>
             <h3>隔着绝缘层，也能“读磁”</h3>
-            <p>磁性隧道结（MTJ）由两层铁磁材料夹着超薄绝缘势垒构成。电子通过量子隧穿穿过势垒；平行构型通常对应较低电阻，反平行构型通常对应较高电阻。<a class="cite" href="#ref-4">4</a></p>
+            <p>磁性隧道结（MTJ）的基础模型可看作两层铁磁材料夹着超薄绝缘势垒。电子通过量子隧穿穿过势垒；平行构型通常对应较低电阻，反平行构型通常对应较高电阻。<a class="cite" href="#ref-4">4</a></p>
             <div class="key-point"><strong>与 GMR 的结构差异：</strong>GMR 的典型中间层是非磁金属导体，TMR 的中间层是绝缘隧穿势垒。TMR 是现代 MRAM 的重要读出机制。</div>
             <a class="btn btn-primary btn-small" href="#device" style="margin-top:24px">进入 MTJ 实验室 ↓</a>
           </div>
@@ -938,7 +938,7 @@
             <span class="mini-label">SPIN-TRANSFER TORQUE</span>
             <h3>电流也能“拧动”磁矩</h3>
             <p>电流经过磁性结构后形成自旋极化。当这些电子进入磁化方向不同的自由层时，横向自旋角动量被吸收并转移给局部磁矩，产生力矩；足够强时可使磁化翻转。<a class="cite" href="#ref-5">5</a></p>
-            <div class="key-point"><strong>从“读”走向“写”：</strong>STT 让器件不仅能用电阻读取磁状态，也能直接用电流写入磁状态，是 STT-MRAM 的核心物理基础。</div>
+            <div class="key-point"><strong>从“读”走向“写”：</strong>TMR 提供电阻读出，STT 则用自旋极化电流写入磁状态；它是 STT-MRAM 的核心物理基础。</div>
           </div>
         </article>
 
@@ -957,7 +957,7 @@
             <span class="mini-label">SPIN-ORBIT TORQUE</span>
             <h3>把电荷流转换为自旋流</h3>
             <p>在具有强自旋轨道耦合的重金属 / 铁磁双层结构中，面内电荷流可通过自旋霍尔效应与界面效应产生自旋流或自旋积累，进而对相邻磁层施加力矩。<a class="cite" href="#ref-5">5</a></p>
-            <div class="key-point"><strong>为什么重要：</strong>典型三端 SOT-MRAM 可把写入与读出路径分开，为高速、耐久写入提供一种器件方案；但无磁场翻转、单元面积和集成一致性仍是工程关注点。<a class="cite" href="#ref-3">3</a></div>
+            <div class="key-point"><strong>为什么重要：</strong>典型三端 SOT-MRAM 可把写入与读出路径分开，是研究中面向高速、耐久写入的一类器件方案；但无磁场翻转、单元面积和集成一致性仍是工程关注点。<a class="cite" href="#ref-3">3</a></div>
           </div>
         </article>
       </div>
@@ -1025,7 +1025,7 @@
         </div>
         <div class="application-grid">
           <article class="app-card reveal"><h3>硬盘读头</h3><p>GMR 与其后的 TMR 读头把微弱磁变化转成电阻变化，推动磁存储密度提升。<a class="cite" href="#ref-1">1</a></p><span class="maturity">已商用</span></article>
-          <article class="app-card reveal"><h3>MRAM</h3><p>以磁化构型保存数据，兼具非易失、可电学读写等特点，可用于嵌入式与独立存储。<a class="cite" href="#ref-4">4</a></p><span class="maturity">已商用 · 持续演进</span></article>
+          <article class="app-card reveal"><h3>MRAM</h3><p>以磁化构型保存数据，兼具非易失、可电学读写等特点；当前商业化应用以 STT-MRAM 为主，可用于嵌入式与独立存储。<a class="cite" href="#ref-4">4</a></p><span class="maturity">已商用 · 持续演进</span></article>
           <article class="app-card reveal"><h3>磁传感器</h3><p>将位置、角度、电流等引起的磁信号转换成电信号，服务工业、汽车与消费电子。</p><span class="maturity">已商用</span></article>
           <article class="app-card reveal"><h3>类脑与随机计算</h3><p>利用 MTJ 的随机翻转或自旋振荡等动力学行为，探索不同于传统布尔逻辑的硬件计算。<a class="cite" href="#ref-6">6</a></p><span class="maturity research">研究探索</span></article>
         </div>
@@ -1036,13 +1036,13 @@
             <article class="time-item"><span class="year">1996</span><h3>STT 理论提出</h3><p>Slonczewski 与 Berger 分别发展电流驱动磁化的理论。</p></article>
             <article class="time-item"><span class="year">1997</span><h3>GMR 读头问世</h3><p>首个基于 GMR 的硬盘读头投入市场。</p></article>
             <article class="time-item"><span class="year">2007</span><h3>诺贝尔奖</h3><p>GMR 的发现获得诺贝尔物理学奖。</p></article>
-            <article class="time-item"><span class="year">NOW</span><h3>多元发展</h3><p>MRAM 商用，SOT、反铁磁与类脑方向持续探索。</p></article>
+            <article class="time-item"><span class="year">NOW</span><h3>多元发展</h3><p>STT-MRAM 已有商业化应用，SOT、反铁磁与类脑方向持续探索。</p></article>
           </div>
         </div>
 
         <div class="frontier-head reveal"><h3>下一站，可能在哪里？</h3><p style="font-size: 12px">前沿方向的价值不只在“更快”，也在于提供新的信息载体、器件功能与计算架构。</p></div>
         <div class="frontier-grid">
-          <article class="frontier-card reveal"><span class="f-no">FRONTIER / 01</span><h4>反铁磁自旋电子学</h4><p>反铁磁体宏观净磁矩很小，具有抗外磁扰动和高速动力学等潜力，有望用于高密度、太赫兹频段器件。</p><div class="challenge"><strong>待解决：</strong>如何高效、可靠且低功耗地写入与读出反铁磁序。</div></article>
+          <article class="frontier-card reveal"><span class="f-no">FRONTIER / 01</span><h4>反铁磁自旋电子学</h4><p>反铁磁体两个磁子晶格的磁矩方向相反、相互抵消，宏观净磁矩接近零，具有抗外磁扰动和高速动力学等潜力，有望用于高密度、太赫兹频段器件。</p><div class="challenge"><strong>待解决：</strong>如何高效、可靠且低功耗地写入与读出反铁磁序。</div></article>
           <article class="frontier-card reveal"><span class="f-no">FRONTIER / 02</span><h4>赛道存储与磁畴壁</h4><p>让磁畴壁在纳米线中移动，数据可以像“赛车”一样经过读写位置，探索三维高密度存储。<a class="cite" href="#ref-7">7</a></p><div class="challenge"><strong>待解决：</strong>畴壁运动的一致性、缺陷影响、低阈值驱动与规模集成。</div></article>
           <article class="frontier-card reveal"><span class="f-no">FRONTIER / 03</span><h4>斯格明子</h4><p>一类具有拓扑保护的纳米尺度磁织构，可作为新型信息载体，连接拓扑磁学与低功耗器件研究。</p><div class="challenge"><strong>待解决：</strong>室温稳定、可控产生与删除、精确驱动及可靠电学检测。</div></article>
           <article class="frontier-card reveal"><span class="f-no">FRONTIER / 04</span><h4>自旋神经形态器件</h4><p>利用磁化动力学、器件间耦合和随机性模拟突触或神经元功能，探索存内与类脑计算。<a class="cite" href="#ref-6">6</a></p><div class="challenge"><strong>待解决：</strong>器件差异、阵列互联、算法协同和系统级能效验证。</div></article>
@@ -1075,13 +1075,13 @@
     <section class="section" id="summary">
       <div class="container">
         <div class="takeaway">
-          <div class="reveal"><p class="eyebrow">Takeaway</p><h2>总结</h2><p class="lead">如果只用一条主线概括：自旋电子学是在电荷之外，利用自旋及其磁矩来完成信息的写入、保存与读出。</p></div>
+          <div class="reveal"><p class="eyebrow">Summary</p><h2>总结</h2><p class="lead">如果只用一条主线概括：自旋电子学是在电荷之外，利用自旋及其磁矩来完成信息的写入、保存与读出。</p></div>
           <ol class="takeaway-list reveal">
             <li><strong>自旋是内禀量子属性，不是机械自转。</strong><span>它伴随角动量与磁矩，可通过量子测量和磁输运展现作用。</span></li>
             <li><strong>GMR 与 TMR 都能把磁化构型转成电阻差异。</strong><span>前者典型采用非磁金属间隔层，后者采用超薄绝缘势垒。</span></li>
             <li><strong>STT 与 SOT 让电流可以写入磁状态。</strong><span>它们分别提供自旋角动量转移和电荷流—自旋流转换的实现路径。</span></li>
             <li><strong>MTJ 是现代自旋存储的重要基本单元。</strong><span>自由层负责保存，参考层提供比较基准，TMR 负责读出。</span></li>
-            <li><strong>“已商用”与“研究前沿”要区分。</strong><span>GMR 读头与 MRAM 已落地，反铁磁、斯格明子和类脑计算仍在发展。</span></li>
+            <li><strong>“已商用”与“研究前沿”要区分。</strong><span>GMR 读头与 STT-MRAM 已有商业化应用，反铁磁、斯格明子和类脑计算仍在发展。</span></li>
           </ol>
         </div>
 
