@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="自旋电子学交互式科普网站：从电子自旋、GMR 与 TMR，到磁性隧道结、MRAM 和前沿计算。">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Spin Hub｜自旋电子学知识库</title>
+  <link rel="preconnect" href="https://miaoda.feishu.cn">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --ink: #0b1722;
+      --ink-2: #263745;
+      --muted: #64727b;
+      --paper: #f4f2eb;
+      --paper-2: #ebe9e1;
+      --white: #fffefa;
+      --navy: #081521;
+      --navy-2: #0d2030;
+      --line: rgba(11, 23, 34, .14);
+      --line-dark: rgba(255, 255, 255, .14);
+      --mint: #58e6c1;
+      --mint-dark: #087b68;
+      --orange: #ffb86b;
+      --blue: #7ab8ff;
+      --red: #ff816d;
+      --radius: 22px;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-num: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    ::selection { background: var(--mint); color: var(--navy); }
+    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .num { font-family: var(--font-num); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--mint-dark);
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+    .on-dark .eyebrow, .hero .eyebrow { color: var(--mint); }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.18;
+      letter-spacing: -.04em;
+    }
+    h3 { line-height: 1.4; }
+    .lead { color: var(--ink-2); font-size: 18px; line-height: 1.9; }
+    .on-dark .lead { color: #b8c7d0; }
+    .section { padding: 112px 0; position: relative; }
+    .section-head { max-width: 760px; margin-bottom: 54px; }
+    .section-head .lead { margin-bottom: 0; }
+    .chapter-no {
+      color: #a3adb2;
+      font-family: var(--font-num);
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+    .on-dark { background: var(--navy); color: #f6f7f2; }
+    .cite {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      margin-left: 3px;
+      border-radius: 5px;
+      background: rgba(8, 123, 104, .1);
+      color: var(--mint-dark);
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: super;
+    }
+    .on-dark .cite { background: rgba(88, 230, 193, .12); color: var(--mint); }
+    .cite:hover { background: var(--mint); color: var(--navy); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--mint); color: var(--navy); }
+    .btn-primary:hover { background: #7ff0d2; }
+    .btn-ghost { border-color: rgba(255, 255, 255, .28); color: white; background: transparent; }
+    .btn-ghost:hover { border-color: var(--mint); }
+    .btn-small { min-height: 40px; padding: 0 17px; font-size: 13px; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* 顶部导航 */
+    .progress { position: fixed; z-index: 110; top: 0; left: 0; width: 0; height: 3px; background: var(--mint); }
+    .site-header {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      right: 0;
+      color: white;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .site-header.scrolled { background: rgba(8, 21, 33, .94); box-shadow: 0 8px 30px rgba(0, 0, 0, .15); backdrop-filter: blur(18px); }
+    .nav-wrap { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { position: relative; width: 34px; height: 34px; border: 1px solid rgba(88, 230, 193, .5); border-radius: 50%; }
+    .brand-mark::before { content: ""; position: absolute; width: 8px; height: 8px; left: 12px; top: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px var(--mint); }
+    .brand-mark::after { content: "↑"; position: absolute; right: -5px; top: -12px; color: var(--orange); font-family: var(--font-num); font-size: 21px; }
+    .brand-text { line-height: 1.2; }
+    .brand-text strong { display: block; font-size: 15px; letter-spacing: .06em; }
+    .brand-text small { color: #93a9b6; font-family: var(--font-num); font-size: 9px; letter-spacing: .18em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { position: relative; color: #b9c7cf; font-size: 13px; font-weight: 500; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -8px; height: 2px; background: var(--mint); transition: right .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: white; }
+    .nav-links a.active::after { right: 0; }
+    .nav-quiz { padding: 8px 16px; border: 1px solid rgba(88, 230, 193, .45); border-radius: 100px; color: var(--mint) !important; }
+    .nav-quiz::after { display: none; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line-dark); border-radius: 50%; background: transparent; color: white; cursor: pointer; }
+
+    /* 首屏 */
+    .hero { min-height: 100vh; padding: 146px 0 0; overflow: hidden; background: var(--navy); color: white; position: relative; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image: linear-gradient(rgba(122, 184, 255, .18) 1px, transparent 1px), linear-gradient(90deg, rgba(122, 184, 255, .18) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    .hero::after { content: ""; position: absolute; width: 700px; height: 700px; right: -260px; top: -250px; border-radius: 50%; background: rgba(40, 141, 158, .16); filter: blur(80px); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 60px; }
+    .hero h1 { margin-bottom: 28px; font-size: clamp(48px, 6vw, 80px); line-height: 1.13; letter-spacing: -.055em; }
+    .hero h1 em { color: var(--mint); font-style: normal; position: relative; }
+    .hero h1 em::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 2px; height: 7px; background: var(--mint); opacity: .22; }
+    .hero-lead { max-width: 560px; margin-bottom: 34px; color: #b8c8d1; font-size: 18px; line-height: 1.95; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-caption { margin-top: 26px; color: #738d9b; font-family: var(--font-num); font-size: 11px; letter-spacing: .12em; }
+    .spin-console { position: relative; max-width: 520px; margin-left: auto; border: 1px solid rgba(122, 184, 255, .22); border-radius: 28px; background: rgba(11, 31, 46, .74); box-shadow: 0 40px 100px rgba(0, 0, 0, .28); overflow: hidden; backdrop-filter: blur(8px); }
+    .console-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line-dark); color: #9cb0bb; font-family: var(--font-num); font-size: 10px; letter-spacing: .13em; }
+    .live-dot { display: inline-flex; align-items: center; gap: 7px; color: var(--mint); }
+    .live-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    .console-canvas { display: block; width: 100%; height: auto; }
+    .console-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 22px 18px; }
+    .state-btn { padding: 11px 12px; border: 1px solid var(--line-dark); border-radius: 12px; background: transparent; color: #91a7b4; cursor: pointer; transition: .2s ease; }
+    .state-btn:hover { border-color: var(--mint); color: white; }
+    .state-btn.active { border-color: var(--mint); background: rgba(88, 230, 193, .1); color: var(--mint); }
+    .console-readout { display: flex; align-items: center; justify-content: space-between; margin: 0 22px 22px; padding: 13px 15px; border-radius: 12px; background: rgba(0, 0, 0, .2); }
+    .console-readout span { color: #8ca2af; font-size: 12px; }
+    .console-readout strong { color: var(--orange); font-family: var(--font-num); font-size: 20px; }
+    .hero-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 88px; border-top: 1px solid var(--line-dark); }
+    .hero-stat { padding: 26px 24px 30px 0; }
+    .hero-stat + .hero-stat { padding-left: 28px; border-left: 1px solid var(--line-dark); }
+    .hero-stat strong { display: block; margin-bottom: 4px; color: white; font-family: var(--font-num); font-size: 26px; }
+    .hero-stat span { color: #8da2ae; font-size: 12px; }
+
+    /* 01 基础概念 */
+    .dual-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .concept-card { position: relative; min-height: 340px; padding: 34px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+    .concept-card.accent { background: #dff6ed; border-color: transparent; }
+    .card-index { color: #8a969d; font-family: var(--font-num); font-size: 12px; letter-spacing: .12em; }
+    .concept-card h3 { margin: 46px 0 12px; font-size: 28px; }
+    .concept-card p { max-width: 390px; color: var(--ink-2); }
+    .concept-tag { position: absolute; right: 28px; top: 26px; display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid var(--line); border-radius: 50%; font-family: var(--font-num); font-size: 36px; }
+    .concept-card.accent .concept-tag { border-color: rgba(8, 123, 104, .25); color: var(--mint-dark); }
+    .concept-bottom { position: absolute; left: 34px; bottom: 26px; color: var(--muted); font-family: var(--font-num); font-size: 12px; letter-spacing: .06em; }
+    .myth { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; margin-top: 22px; padding: 26px 30px; border-left: 4px solid var(--orange); background: #ebe7dc; }
+    .myth-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); font-family: var(--font-num); font-weight: 700; }
+    .myth h3 { margin-bottom: 6px; font-size: 17px; }
+    .myth p { margin-bottom: 0; color: var(--ink-2); font-size: 14px; }
+    .logic-chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 18px; margin-top: 56px; }
+    .logic-step { padding: 24px; border-top: 2px solid var(--ink); }
+    .logic-step .num { color: var(--mint-dark); font-size: 12px; }
+    .logic-step h3 { margin: 8px 0 6px; font-size: 20px; }
+    .logic-step p { margin: 0; color: var(--muted); font-size: 13px; }
+    .logic-arrow { color: #93a0a5; font-family: var(--font-num); font-size: 26px; }
+
+    /* 02 核心效应 */
+    .effects-section { overflow: hidden; }
+    .effects-section::after { content: "SPIN"; position: absolute; right: -30px; top: 50px; color: rgba(255, 255, 255, .025); font-family: var(--font-num); font-size: 240px; font-weight: 700; line-height: 1; pointer-events: none; }
+    .effect-tabs { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 28px; border-bottom: 1px solid var(--line-dark); }
+    .effect-tab { padding: 18px 10px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #7e96a4; cursor: pointer; font-weight: 600; }
+    .effect-tab span { margin-right: 8px; font-family: var(--font-num); font-size: 11px; }
+    .effect-tab.active { border-bottom-color: var(--mint); color: var(--mint); }
+    .effect-panel { position: relative; z-index: 1; display: none; grid-template-columns: 1.15fr .85fr; gap: 54px; align-items: center; min-height: 520px; }
+    .effect-panel.active { display: grid; animation: panelIn .35s ease; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .effect-copy .mini-label { color: var(--mint); font-family: var(--font-num); font-size: 12px; letter-spacing: .12em; }
+    .effect-copy h3 { margin: 12px 0 18px; font-size: 32px; }
+    .effect-copy p { color: #adbec8; font-size: 15px; }
+    .key-point { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--line-dark); border-radius: 14px; color: #dce6e9; font-size: 14px; }
+    .key-point strong { color: var(--orange); }
+    .formula { display: block; margin-top: 18px; color: white; font-family: var(--font-num); font-size: 20px; letter-spacing: .02em; }
+    .demo-box { padding: 26px; border: 1px solid rgba(122, 184, 255, .2); border-radius: var(--radius); background: #0c1e2d; }
+    .demo-title { display: flex; justify-content: space-between; margin-bottom: 22px; color: #849ca9; font-family: var(--font-num); font-size: 11px; letter-spacing: .1em; }
+    .demo-title span:last-child { color: var(--mint); }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; padding: 5px; border-radius: 12px; background: rgba(0, 0, 0, .22); }
+    .segmented button { padding: 10px 8px; border: 0; border-radius: 9px; background: transparent; color: #8ca2af; cursor: pointer; font-size: 13px; }
+    .segmented button.active { background: #243b4a; color: white; box-shadow: 0 3px 10px rgba(0, 0, 0, .15); }
+    .layer-stack { padding: 24px 22px; border-radius: 14px; background: rgba(255, 255, 255, .025); }
+    .layer { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; border-radius: 8px; font-family: var(--font-num); font-size: 12px; }
+    .layer.ferro { background: linear-gradient(90deg, #284f65, #316a7a); color: #d9f5f0; }
+    .layer.spacer { min-height: 32px; margin: 8px 0; background: #796a50; color: #ffe5bd; }
+    .layer.barrier { min-height: 34px; margin: 8px 0; border: 1px dashed var(--orange); background: rgba(255, 184, 107, .08); color: var(--orange); }
+    .layer.heavy { background: linear-gradient(90deg, #414c63, #53647d); color: #e1e8ff; }
+    .mag-arrow { color: var(--orange); font-size: 25px; line-height: 1; transition: transform .4s ease; }
+    .mag-arrow.down { transform: rotate(180deg); }
+    .electron-flow { display: flex; align-items: center; justify-content: space-between; margin: 22px 0; color: var(--blue); }
+    .electron-flow .particle { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 12px var(--blue); animation: pulse 1.5s infinite alternate; }
+    .electron-flow .particle:nth-child(2) { animation-delay: .2s; }
+    .electron-flow .particle:nth-child(3) { animation-delay: .4s; }
+    .electron-flow .particle:nth-child(4) { animation-delay: .6s; }
+    .electron-flow .particle:nth-child(5) { animation-delay: .8s; }
+    .electron-flow.scattering .particle:nth-child(even) { transform: translateY(10px); background: var(--red); }
+    @keyframes pulse { from { opacity: .25; } to { opacity: 1; } }
+    .resistance-readout { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: end; }
+    .resistance-readout span { color: #91a7b4; font-size: 12px; }
+    .resistance-readout strong { grid-row: span 2; color: white; font-family: var(--font-num); font-size: 34px; }
+    .meter { height: 6px; border-radius: 10px; background: #243744; overflow: hidden; }
+    .meter i { display: block; width: 42%; height: 100%; border-radius: inherit; background: var(--mint); transition: width .4s ease, background .4s ease; }
+    .demo-note { margin: 16px 0 0; color: #6f8795; font-size: 11px; }
+    .tunnel-visual { position: relative; padding: 30px 20px; text-align: center; }
+    .tunnel-wave { height: 80px; margin: 22px 0; position: relative; overflow: hidden; }
+    .tunnel-wave::before { content: "∿ ∿ ∿ ∿ ∿ ∿ ∿"; position: absolute; left: 50%; top: 10px; transform: translateX(-50%); color: var(--blue); font-family: var(--font-num); font-size: 34px; letter-spacing: 4px; white-space: nowrap; animation: waveMove 2s linear infinite; }
+    @keyframes waveMove { 50% { transform: translateX(-48%); opacity: .55; } }
+    .big-arrow-flow { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 120px; color: var(--blue); font-family: var(--font-num); font-size: 38px; }
+    .big-arrow-flow .spin-particles { color: var(--orange); letter-spacing: 8px; animation: slideSpin 1.8s ease-in-out infinite; }
+    @keyframes slideSpin { 50% { transform: translateX(14px); } }
+    .sot-axis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .axis-card { padding: 14px; border-radius: 10px; background: rgba(255, 255, 255, .04); text-align: center; }
+    .axis-card strong { display: block; color: var(--mint); font-family: var(--font-num); }
+    .axis-card span { color: #92a8b5; font-size: 11px; }
+
+    /* 03 MTJ 实验 */
+    .device-section { background: #e9f2ed; }
+    .device-lab { display: grid; grid-template-columns: 1.05fr .95fr; border-radius: 28px; overflow: hidden; box-shadow: 0 25px 70px rgba(20, 57, 46, .1); }
+    .device-stage { padding: 34px; background: #10251f; color: white; }
+    .lab-top { display: flex; justify-content: space-between; color: #8eaaa0; font-family: var(--font-num); font-size: 11px; letter-spacing: .12em; }
+    .mtj-stack { max-width: 420px; margin: 36px auto 26px; }
+    .mtj-stack .layer { min-height: 70px; padding: 0 28px; }
+    .mtj-stack .layer small { display: block; color: #acc5be; font-size: 10px; }
+    .mtj-stack .barrier { min-height: 44px; }
+    .bit-state { display: flex; justify-content: center; gap: 26px; margin: 20px 0 0; color: #96b0a6; font-size: 12px; }
+    .bit-state b { color: var(--mint); font-family: var(--font-num); }
+    .device-controls { padding: 42px; background: var(--white); }
+    .device-controls h3 { margin-bottom: 8px; font-size: 26px; }
+    .device-controls > p { color: var(--muted); font-size: 13px; }
+    .write-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0; }
+    .write-btn { padding: 14px 10px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink-2); cursor: pointer; }
+    .write-btn.active { border-color: var(--mint-dark); background: #e0f5ed; color: #075f51; }
+    .digital-readout { display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: center; padding: 22px; border-radius: 16px; background: var(--paper); }
+    .bit-number { color: var(--mint-dark); font-family: var(--font-num); font-size: 78px; font-weight: 600; line-height: 1; text-align: center; }
+    .readout-detail strong { display: block; font-size: 18px; }
+    .readout-detail span { color: var(--muted); font-size: 12px; }
+    .readout-detail .r-value { display: block; margin-top: 8px; color: var(--ink); font-family: var(--font-num); font-size: 20px; }
+    .power-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .power-row span { color: var(--muted); font-size: 12px; }
+    .power-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 100px; background: white; color: var(--ink); cursor: pointer; font-size: 12px; }
+    .power-btn::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint-dark); }
+    .power-btn.off::before { background: var(--red); }
+    .process-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .process-card { padding: 24px; border: 1px solid rgba(11, 23, 34, .1); border-radius: 16px; background: rgba(255, 255, 255, .5); }
+    .process-card .num { color: var(--mint-dark); font-size: 12px; }
+    .process-card h3 { margin: 8px 0; font-size: 18px; }
+    .process-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .compare-wrap { margin-top: 70px; overflow-x: auto; }
+    .compare-wrap h3 { font-size: 26px; }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; background: rgba(255, 255, 255, .45); }
+    th, td { padding: 18px 20px; border-bottom: 1px solid var(--line); text-align: left; font-size: 14px; }
+    th { color: var(--mint-dark); font-family: var(--font-num); font-size: 12px; letter-spacing: .05em; }
+    td:first-child { color: var(--muted); }
+
+    /* 04 应用、历史与前沿 */
+    .application-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .app-card { display: flex; flex-direction: column; min-height: 300px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); transition: transform .25s ease, box-shadow .25s ease; }
+    .app-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(20, 35, 45, .08); }
+    .app-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 30px; border-radius: 13px; background: #def4eb; color: var(--mint-dark); font-family: var(--font-num); font-size: 22px; }
+    .app-card h3 { margin-bottom: 10px; font-size: 20px; }
+    .app-card p { color: var(--muted); font-size: 13px; }
+    .maturity { align-self: flex-start; margin-top: auto; padding: 4px 10px; border-radius: 100px; background: #ecefe9; color: #53685e; font-size: 10px; font-weight: 700; }
+    .maturity.research { background: #fff0df; color: #925c24; }
+    .timeline { position: relative; margin: 86px 0 100px; }
+    .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 1px; background: var(--line); }
+    .timeline-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+    .time-item { position: relative; padding-top: 42px; }
+    .time-item::before { content: ""; position: absolute; top: 10px; left: 0; width: 11px; height: 11px; border: 3px solid var(--paper); border-radius: 50%; background: var(--mint-dark); box-shadow: 0 0 0 1px var(--mint-dark); }
+    .time-item .year { color: var(--mint-dark); font-family: var(--font-num); font-size: 25px; font-weight: 700; }
+    .time-item h3 { margin: 6px 0; font-size: 16px; }
+    .time-item p { color: var(--muted); font-size: 12px; }
+    .frontier-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .frontier-head h3 { margin: 0; font-size: 30px; }
+    .frontier-head p { max-width: 480px; margin: 0; color: var(--muted); font-size: 13px; }
+    .frontier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .frontier-card { padding: 28px; border-radius: 18px; background: #e8e6de; }
+    .frontier-card .f-no { color: #89978e; font-family: var(--font-num); font-size: 11px; }
+    .frontier-card h4 { margin: 12px 0 10px; font-size: 20px; }
+    .frontier-card p { margin-bottom: 12px; color: var(--ink-2); font-size: 13px; }
+    .challenge { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .challenge strong { color: var(--ink); }
+    .reality-check { margin-top: 20px; padding: 22px 26px; border: 1px dashed #98a39b; border-radius: 14px; color: var(--ink-2); font-size: 13px; }
+    .reality-check strong { color: var(--mint-dark); }
+
+    /* 自测 */
+    .quiz-section { background: #0c222b; }
+    .quiz-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 80px; align-items: start; }
+    .quiz-intro { position: sticky; top: 120px; }
+    .quiz-intro h2 { margin-bottom: 18px; }
+    .quiz-intro p { color: #9fb2bd; }
+    .quiz-badge { display: inline-flex; margin-top: 20px; padding: 7px 12px; border: 1px solid var(--line-dark); border-radius: 100px; color: var(--mint); font-family: var(--font-num); font-size: 11px; }
+    .quiz-card { min-height: 480px; padding: 38px; border: 1px solid rgba(122, 184, 255, .2); border-radius: 24px; background: #102b36; }
+    .quiz-meta { display: flex; justify-content: space-between; margin-bottom: 26px; color: #819aa7; font-family: var(--font-num); font-size: 12px; }
+    .quiz-progress { height: 3px; margin-bottom: 34px; background: #28414c; }
+    .quiz-progress i { display: block; height: 100%; background: var(--mint); transition: width .3s ease; }
+    .question { min-height: 74px; margin-bottom: 24px; font-size: 23px; line-height: 1.55; }
+    .answers { display: grid; gap: 10px; }
+    .answer-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 18px; border: 1px solid var(--line-dark); border-radius: 12px; background: transparent; color: #c7d4da; text-align: left; cursor: pointer; transition: .2s ease; }
+    .answer-btn:hover:not(:disabled) { border-color: var(--mint); color: white; }
+    .answer-btn .letter { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border: 1px solid #516773; border-radius: 7px; font-family: var(--font-num); font-size: 11px; }
+    .answer-btn.correct { border-color: var(--mint); background: rgba(88, 230, 193, .1); color: var(--mint); }
+    .answer-btn.wrong { border-color: var(--red); background: rgba(255, 129, 109, .08); color: var(--red); }
+    .answer-btn:disabled { cursor: default; }
+    .explanation { display: none; margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(0, 0, 0, .13); color: #b8c9d1; font-size: 13px; }
+    .explanation.show { display: block; }
+    .quiz-next { display: none; margin-top: 22px; margin-left: auto; }
+    .quiz-next.show { display: flex; }
+    .quiz-result { display: none; min-height: 400px; text-align: center; place-content: center; }
+    .quiz-result.show { display: grid; }
+    .score-ring { display: grid; place-items: center; width: 150px; height: 150px; margin: 0 auto 22px; border: 2px solid var(--mint); border-radius: 50%; color: var(--mint); font-family: var(--font-num); font-size: 42px; }
+    .quiz-result h3 { margin-bottom: 8px; font-size: 26px; }
+    .quiz-result p { color: #9fb2bd; }
+    .quiz-result .btn { margin: 12px auto 0; }
+
+    /* 总结与参考 */
+    .takeaway { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .takeaway-list { list-style: none; margin: 0; padding: 0; counter-reset: take; }
+    .takeaway-list li { position: relative; padding: 22px 0 22px 56px; border-bottom: 1px solid var(--line); counter-increment: take; }
+    .takeaway-list li::before { content: "0" counter(take); position: absolute; left: 0; top: 24px; color: var(--mint-dark); font-family: var(--font-num); font-size: 12px; }
+    .takeaway-list strong { display: block; margin-bottom: 4px; font-size: 17px; }
+    .takeaway-list span { color: var(--muted); font-size: 13px; }
+    .references { margin-top: 100px; padding-top: 50px; border-top: 1px solid var(--line); }
+    .references h3 { font-size: 27px; }
+    .ref-intro { color: var(--muted); font-size: 13px; }
+    .ref-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 36px; margin: 30px 0 0; padding: 0; list-style: none; }
+    .ref-list li { border-bottom: 1px solid var(--line); }
+    .ref-list a { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; padding: 17px 0; align-items: start; }
+    .ref-list a:hover .ref-title { color: var(--mint-dark); }
+    .ref-no { color: var(--mint-dark); font-family: var(--font-num); font-size: 11px; }
+    .ref-title { display: block; font-size: 13px; transition: color .2s; }
+    .ref-source { display: block; color: var(--muted); font-family: var(--font-num); font-size: 10px; }
+    .ref-arrow { color: #819087; }
+    .site-footer { padding: 34px 0; background: var(--navy); color: #8ba1ad; }
+    .footer-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 12px; }
+    .footer-title { color: white; font-weight: 600; }
+    .footer-actions { display: flex; gap: 10px; }
+    .footer-btn { padding: 8px 14px; border: 1px solid var(--line-dark); border-radius: 100px; background: transparent; color: #b8c7cf; cursor: pointer; font-size: 11px; }
+    .footer-btn:hover { border-color: var(--mint); color: var(--mint); }
+
+    @media (max-width: 1000px) {
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 12px; }
+      .hero-grid { gap: 30px; }
+      .hero h1 { font-size: 56px; }
+      .application-grid { grid-template-columns: 1fr 1fr; }
+      .effect-panel { gap: 30px; }
+      .quiz-layout { gap: 40px; }
+    }
+    @media (max-width: 800px) {
+      .container { width: min(100% - 32px, 680px); }
+      .section { padding: 80px 0; }
+      .menu-toggle { display: block; }
+      .nav-links { position: fixed; inset: 78px 0 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 24px; background: rgba(8, 21, 33, .98); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 18px 8px; border-bottom: 1px solid var(--line-dark); font-size: 16px; }
+      .nav-quiz { margin-top: 20px; text-align: center; }
+      .hero { padding-top: 122px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(45px, 12vw, 66px); }
+      .hero-lead { font-size: 16px; }
+      .spin-console { margin: 26px auto 0; }
+      .hero-stats { grid-template-columns: 1fr 1fr; margin-top: 60px; }
+      .hero-stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--line-dark); padding-left: 0; }
+      .hero-stat:nth-child(4) { border-top: 1px solid var(--line-dark); }
+      .dual-cards, .effect-panel.active, .device-lab, .quiz-layout, .takeaway { grid-template-columns: 1fr; }
+      .logic-chain { grid-template-columns: 1fr; gap: 0; }
+      .logic-arrow { transform: rotate(90deg); justify-self: center; }
+      .effect-panel { padding-top: 20px; }
+      .effect-copy { order: -1; }
+      .effect-tabs { overflow-x: auto; grid-template-columns: repeat(4, minmax(130px, 1fr)); }
+      .process-cards { grid-template-columns: 1fr; }
+      .timeline::before { left: 6px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+      .timeline-items { grid-template-columns: 1fr; gap: 12px; }
+      .time-item { padding: 0 0 20px 34px; }
+      .time-item::before { top: 8px; }
+      .frontier-head { display: block; }
+      .frontier-head p { margin-top: 10px; }
+      .quiz-intro { position: static; }
+      .ref-list { grid-template-columns: 1fr; }
+      .takeaway { gap: 30px; }
+    }
+    @media (max-width: 520px) {
+      .hero-actions .btn { width: 100%; }
+      .console-canvas { min-height: 260px; }
+      .concept-card { min-height: 370px; padding: 26px; }
+      .concept-bottom { left: 26px; }
+      .myth { padding: 22px; gap: 14px; }
+      .demo-box, .device-stage, .device-controls, .quiz-card { padding: 24px 18px; }
+      .application-grid, .frontier-grid { grid-template-columns: 1fr; }
+      .app-card { min-height: 260px; }
+      .digital-readout { grid-template-columns: 80px 1fr; gap: 12px; padding: 16px; }
+      .bit-number { font-size: 60px; }
+      .power-row { align-items: flex-start; flex-direction: column; }
+      .question { font-size: 20px; }
+      .footer-wrap { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      .site-header, .progress, .hero-actions, .console-controls, .menu-toggle, .quiz-section, .footer-actions, .effect-tabs, .write-buttons, .power-row { display: none !important; }
+      body, .on-dark, .hero, .device-stage, .quiz-section { background: white !important; color: black !important; }
+      .hero { min-height: auto; padding: 40px 0; }
+      .section { padding: 36px 0; break-inside: avoid; }
+      .hero-grid, .effect-panel.active, .device-lab, .takeaway { grid-template-columns: 1fr 1fr; }
+      .hero h1, .hero-stat strong, .effect-copy h3, .formula { color: black; }
+      .hero-lead, .hero-stat span, .effect-copy p { color: #333; }
+      .spin-console, .demo-box, .device-stage { border: 1px solid #aaa; background: #f3f3f3; box-shadow: none; }
+      .effect-panel { display: grid !important; min-height: auto; margin-bottom: 30px; }
+      .reveal { opacity: 1; transform: none; }
+      a { text-decoration: none; }
+      .references { margin-top: 30px; }
+    }
+  </style>
+  <style id="study-hub-theme">
+    /* Study Hub 风格：浅色、紧凑、细边框、无装饰性视觉噪声 */
+    :root {
+      --ink: #17191c;
+      --ink-2: #363b41;
+      --muted: #72787f;
+      --paper: #f7f8fa;
+      --paper-2: #f0f2f4;
+      --white: #ffffff;
+      --navy: #17191c;
+      --line: #e2e5e8;
+      --line-dark: #dfe3e6;
+      --mint: #dcefe8;
+      --mint-dark: #287462;
+      --orange: #b56a27;
+      --blue: #53768a;
+      --red: #b75045;
+      --radius: 8px;
+    }
+    *, *::before, *::after { box-shadow: none !important; background-image: none !important; }
+    html { scroll-padding-top: 24px; }
+    body { background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.75; }
+    a:hover, button:hover, .app-card:hover, .btn:hover { transform: none !important; }
+    ::selection { background: #dcefe8; color: #17191c; }
+    .container { width: min(1120px, calc(100% - 56px)); }
+    .progress { left: 232px; height: 2px; background: #17191c; }
+
+    /* 左侧学习导航 */
+    .site-header, .site-header.scrolled {
+      position: fixed; inset: 0 auto 0 0; width: 232px; height: 100vh;
+      background: #fff; border-right: 1px solid var(--line); color: var(--ink);
+      backdrop-filter: none;
+    }
+    .nav-wrap { width: 100%; height: 100%; margin: 0; padding: 26px 16px; display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+    .brand { padding: 0 12px 24px; border-bottom: 1px solid var(--line); }
+    .brand-mark { display: none; }
+    .brand-text strong { font-size: 21px; letter-spacing: -.03em; }
+    .brand-text small { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .nav-links, .nav-links.open { position: static; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; background: transparent; }
+    .nav-links::before { content: "学习导航"; padding: 0 14px 10px; color: #92989e; font-size: 11px; }
+    .nav-links a { padding: 10px 14px; border: 0; border-radius: 6px; color: #545a61; font-size: 13px; }
+    .nav-links a::after { display: none; }
+    .nav-links a:hover { background: #f2f3f5; color: #17191c; }
+    .nav-links a.active { background: #17191c; color: #fff; }
+    .nav-links .nav-quiz { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink) !important; text-align: left; }
+    .nav-links .nav-quiz.active { background: #17191c; color: #fff !important; }
+    .nav-wrap::after { content: "课程期末作业\A 交互式科普知识库"; white-space: pre; margin-top: auto; padding: 16px 14px 0; border-top: 1px solid var(--line); color: #8a9096; font-size: 11px; line-height: 1.8; }
+    .menu-toggle { display: none; }
+    main, .site-footer { margin-left: 232px; }
+
+    /* 顶部工作区与紧凑首屏 */
+    .hero { min-height: auto; padding: 0 0 20px; overflow: visible; background: var(--paper); color: var(--ink); }
+    .hero::before, .hero::after, .effects-section::after { display: none; }
+    .workspace-topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .workspace-breadcrumb { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+    .workspace-breadcrumb strong { color: var(--ink); font-size: 14px; }
+    .workspace-status { padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: #666d74; font-size: 11px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 28px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .hero h1 { margin-bottom: 14px; font-size: 30px !important; line-height: 1.35; letter-spacing: -.03em; }
+    .hero h1 em { color: inherit; }
+    .hero h1 em::after { display: none; }
+    .hero-lead { max-width: 500px; margin-bottom: 20px; color: #666d74; font-size: 14px; line-height: 1.85; }
+    .hero-actions { display: none; }
+    .hero-caption { display: none; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-meta span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; color: #697078; font-size: 11px; }
+    .spin-console { width: 100%; max-width: none; margin: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; backdrop-filter: none; }
+    .console-top { padding: 12px 16px; border-bottom: 1px solid var(--line); color: #7a8188; font-size: 10px; }
+    .live-dot { color: var(--mint-dark); }
+    .live-dot::before { background: var(--mint-dark); }
+    .console-canvas { max-height: 260px; background: #fafbfc; }
+    .console-controls { gap: 8px; padding: 12px 16px 10px; }
+    .state-btn { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; color: #666d74; font-size: 12px; }
+    .state-btn.active { border-color: #17191c; background: #17191c; color: #fff; }
+    .state-btn:hover { border-color: #17191c; color: #17191c; }
+    .state-btn.active:hover { color: #fff; }
+    .console-readout { margin: 0 16px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; }
+    .console-readout span { color: #737a81; }
+    .console-readout strong { color: var(--ink); font-size: 17px; }
+    .hero-stats { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+    .hero-stat { padding: 16px 20px; }
+    .hero-stat + .hero-stat { padding-left: 20px; border-left: 1px solid var(--line); }
+    .hero-stat strong { margin-bottom: 2px; color: var(--ink); font-size: 20px; }
+    .hero-stat span { color: var(--muted); font-size: 11px; }
+
+    /* 统一内容层级 */
+    .section { padding: 64px 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .section-head { max-width: 760px; margin-bottom: 32px; }
+    .eyebrow, .on-dark .eyebrow, .hero .eyebrow { margin-bottom: 10px; color: #737a81; font-size: 10px; letter-spacing: .1em; }
+    .eyebrow::before { display: none; }
+    h2, .section-head h2 { margin-bottom: 12px; font-size: 30px !important; line-height: 1.35; letter-spacing: -.025em; }
+    .lead, .on-dark .lead { color: #666d74; font-size: 14px; line-height: 1.85; }
+    .on-dark { background: var(--paper); color: var(--ink); }
+    .cite { min-width: 18px; height: 18px; border-radius: 4px; background: #edf3f0; color: var(--mint-dark); }
+    .on-dark .cite { background: #edf3f0; color: var(--mint-dark); }
+    .btn { min-height: 40px; border-radius: 6px; font-size: 12px; }
+    .btn-primary { background: #17191c; color: #fff; }
+    .btn-primary:hover { background: #35393e; }
+    .btn-ghost { border-color: var(--line); background: #fff; color: var(--ink); }
+    .reveal { opacity: 1; transform: none; transition: none; }
+
+    /* 基础概念：双栏资料块与逐行流程 */
+    .dual-cards { gap: 14px; }
+    .concept-card { min-height: 0; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .concept-card.accent { border: 1px solid #dce7e2; background: #f5f9f7; }
+    .concept-tag { display: none; }
+    .concept-card h3 { margin: 22px 0 10px; font-size: 20px; }
+    .concept-card p { margin-bottom: 20px; color: #5f666d; font-size: 13px; }
+    .concept-bottom { position: static; color: #7c838a; font-size: 11px; }
+    .myth { gap: 16px; margin-top: 14px; padding: 20px 22px; border: 1px solid var(--line); border-left: 3px solid #17191c; border-radius: 0 6px 6px 0; background: #fff; }
+    .myth-icon { width: auto; height: auto; padding: 3px 6px; border-radius: 4px; background: #eff1f3; color: #626970; font-size: 0; }
+    .myth-icon::before { content: "NOTE"; font-family: var(--font-num); font-size: 9px; }
+    .myth h3 { font-size: 15px; }
+    .myth p { color: #636a71; font-size: 12px; }
+    .logic-chain { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+    .logic-step { width: 100%; display: grid; grid-template-columns: 90px 100px 1fr; align-items: center; justify-items: start; gap: 16px; padding: 16px 20px; border-top: 0; border-bottom: 1px solid var(--line); text-align: left; }
+    .logic-step .num, .logic-step h3, .logic-step p { justify-self: start; text-align: left; }
+    .logic-step:last-of-type { border-bottom: 0; }
+    .logic-step h3, .logic-step p { margin: 0; }
+    .logic-step h3 { font-size: 15px; }
+    .logic-step p { color: #697078; font-size: 12px; }
+    .logic-arrow { display: none; }
+
+    /* 核心效应：白底实验面板 */
+    .effect-tabs { margin-bottom: 14px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #eff1f3; }
+    .effect-tab { padding: 9px 10px; border: 0; border-radius: 5px; color: #656c73; font-size: 12px; }
+    .effect-tab.active { border: 0; background: #17191c; color: #fff; }
+    .effect-panel { min-height: 0; }
+    .effect-panel.active { gap: 30px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .effect-copy .mini-label { color: #747b82; font-size: 10px; }
+    .effect-copy h3 { margin: 10px 0 14px; font-size: 23px; }
+    .effect-copy p { color: #5e656c; font-size: 13px; }
+    .key-point { margin-top: 18px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; color: #4f565d; font-size: 12px; }
+    .key-point strong { color: var(--ink); }
+    .formula { color: var(--ink); font-size: 17px; }
+    .demo-box { padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; }
+    .demo-title { color: #747b82; }
+    .demo-title span:last-child { color: var(--mint-dark); }
+    .segmented { padding: 4px; border-radius: 6px; background: #eceff1; }
+    .segmented button { border-radius: 4px; color: #656c73; }
+    .segmented button.active { background: #17191c; color: #fff; }
+    .layer-stack { border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .layer.ferro { background: #eaf0f2; color: #293b44; }
+    .layer.spacer { background: #f3eee4; color: #685a42; }
+    .layer.barrier { background: #faf6ee; color: #785d35; }
+    .layer.heavy { background: #e9edf0; color: #36444d; }
+    .mag-arrow { color: #17191c; }
+    .electron-flow { color: var(--blue); }
+    .electron-flow .particle { background: var(--blue); }
+    .resistance-readout span { color: #6c737a; }
+    .resistance-readout strong { color: var(--ink); font-size: 28px; }
+    .meter { border-radius: 3px; background: #e4e8ea; }
+    .demo-note { color: #858c92; }
+    .axis-card { border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .axis-card strong { color: var(--mint-dark); }
+    .axis-card span { color: #6e757c; }
+
+    /* MTJ 控制台与逐行学习记录 */
+    .device-section { background: var(--paper); }
+    .device-lab { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .device-stage { padding: 26px; border-right: 1px solid var(--line); background: #fafbfc; color: var(--ink); }
+    .lab-top { color: #727980; }
+    .mtj-stack .layer small { color: #70787e; }
+    .bit-state { color: #6f767d; }
+    .bit-state b { color: var(--mint-dark); }
+    .device-controls { padding: 28px; }
+    .device-controls h3 { font-size: 21px !important; }
+    .write-btn { border-radius: 6px; color: #555c63; }
+    .write-btn.active { border-color: #17191c; background: #17191c; color: #fff; }
+    .digital-readout { padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; }
+    .bit-number { color: var(--ink); font-size: 58px; }
+    .power-btn { border-radius: 6px; }
+    .process-cards { display: flex; flex-direction: column; gap: 0; margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+    .process-card { display: grid; grid-template-columns: 110px 160px 1fr; align-items: center; gap: 16px; padding: 17px 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: #fff; }
+    .process-card:last-child { border-bottom: 0; }
+    .process-card h3, .process-card p { margin: 0; }
+    .process-card h3 { font-size: 15px; }
+    .compare-wrap { margin-top: 40px; }
+    .compare-wrap h3 { font-size: 22px !important; }
+    table { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    th { color: #4d555c; }
+
+    /* 应用与前沿：列表优先 */
+    .application-grid { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+    .app-card { display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 20px; min-height: 0; padding: 19px 22px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: #fff; }
+    .app-card:last-child { border-bottom: 0; }
+    .app-card:hover { background: #fafbfc; }
+    .app-icon { display: none; }
+    .app-card h3, .app-card p { margin: 0; }
+    .app-card h3 { font-size: 16px; }
+    .app-card p { color: #636a71; font-size: 12px; }
+    .maturity { margin: 0; padding: 3px 7px; border-radius: 4px; background: #edf3f0; color: #376558; white-space: nowrap; }
+    .maturity.research { background: #f4eee5; color: #765a37; }
+    .timeline { margin: 48px 0; }
+    .timeline::before, .time-item::before { display: none; }
+    .timeline-items { display: block; border-top: 1px solid var(--line); }
+    .time-item { display: grid; grid-template-columns: 80px 150px 1fr; align-items: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .time-item .year { color: var(--ink); font-size: 18px; }
+    .time-item h3, .time-item p { margin: 0; }
+    .time-item h3 { font-size: 14px; }
+    .frontier-head h3 { font-size: 23px; }
+    .frontier-card { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .frontier-card h4 { font-size: 17px; }
+    .frontier-card p { color: #5f666d; }
+    .reality-check { border: 1px solid var(--line); border-left: 3px solid #17191c; border-radius: 0 6px 6px 0; background: #fff; }
+
+    /* 自测与总结 */
+    .quiz-layout { gap: 34px; }
+    .quiz-intro { position: static; }
+    .quiz-intro p { color: #697078; }
+    .quiz-badge { border: 1px solid var(--line); border-radius: 4px; color: #777e85; }
+    .quiz-card { min-height: 440px; padding: 28px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .quiz-meta { color: #777e85; }
+    .quiz-progress { background: #e7eaec; }
+    .quiz-progress i { background: #17191c; }
+    .answer-btn { border: 1px solid var(--line); border-radius: 6px; color: #4f565d; }
+    .answer-btn:hover:not(:disabled) { border-color: #17191c; color: #17191c; }
+    .answer-btn .letter { border-color: #cfd4d8; border-radius: 4px; }
+    .answer-btn.correct { border-color: #79a696; background: #eef6f2; color: #285d4e; }
+    .answer-btn.wrong { border-color: #c9938c; background: #fbf1ef; color: #994b42; }
+    .explanation { background: #f5f6f7; color: #5f666d; }
+    .score-ring { width: 120px; height: 90px; border: 1px solid #17191c; border-radius: 8px; color: #17191c; font-size: 34px; }
+    .quiz-result p { color: #697078; }
+    .takeaway-list strong { font-size: 15px; }
+    .references { margin-top: 56px; }
+    .ref-list a { padding: 14px 0; }
+    .ref-arrow { color: #656c73; }
+    .site-footer { padding: 24px 0; border-top: 1px solid var(--line); background: #fff; color: #737a81; }
+    .footer-btn { border: 1px solid var(--line); border-radius: 6px; color: #555c63; }
+    .footer-btn:hover { border-color: #17191c; color: #17191c; }
+
+    @media (max-width: 1050px) {
+      .hero-grid { gap: 22px; }
+      .app-card { grid-template-columns: 140px 1fr; }
+      .app-card .maturity { grid-column: 2; justify-self: start; }
+      .process-card { grid-template-columns: 90px 130px 1fr; }
+    }
+    @media (max-width: 800px) {
+      html { scroll-padding-top: 74px; }
+      .container { width: min(100% - 32px, 680px); }
+      .progress { left: 0; }
+      .site-header, .site-header.scrolled { inset: 0 0 auto 0; width: 100%; height: 64px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .nav-wrap { padding: 0 16px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { padding: 0; border: 0; }
+      .brand-text strong { font-size: 18px; }
+      .brand-text small, .nav-wrap::after { display: none; }
+      .menu-toggle { display: block; width: auto; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 12px; }
+      .nav-links { position: fixed; inset: 64px 0 0; display: none; padding: 18px 16px; background: #fff; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+      main, .site-footer { margin-left: 0; }
+      .hero { padding-top: 64px; }
+      .workspace-topbar { min-height: 66px; }
+      .hero-grid { grid-template-columns: 1fr; padding: 22px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .hero-stat:nth-child(3) { border-top: 1px solid var(--line); }
+      .hero-stat:nth-child(4) { border-top: 1px solid var(--line); }
+      .section { padding: 48px 0; }
+      .logic-step { grid-template-columns: 74px 60px 1fr; gap: 10px; }
+      .effect-panel.active { grid-template-columns: 1fr; }
+      .effect-copy { order: initial; }
+      .process-card { grid-template-columns: 85px 1fr; }
+      .process-card p { grid-column: 2; }
+      .app-card { grid-template-columns: 120px 1fr; }
+      .time-item { grid-template-columns: 65px 120px 1fr; gap: 12px; }
+      .quiz-layout, .takeaway { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .workspace-status { display: none; }
+      .hero h1 { font-size: 26px !important; }
+      .hero-grid, .device-stage, .device-controls, .quiz-card { padding: 18px; }
+      .hero-stat { padding: 14px; }
+      .hero-stat + .hero-stat { padding-left: 14px; }
+      .dual-cards, .frontier-grid { grid-template-columns: 1fr; }
+      .logic-step { grid-template-columns: 70px 1fr; }
+      .logic-step p { grid-column: 2; }
+      .effect-tabs { grid-template-columns: repeat(4, minmax(120px, 1fr)); }
+      .process-card { grid-template-columns: 1fr; gap: 4px; }
+      .process-card p { grid-column: 1; }
+      .app-card, .time-item { grid-template-columns: 1fr; gap: 5px; }
+      .app-card .maturity { grid-column: 1; }
+      .ref-list { grid-template-columns: 1fr; }
+    }
+    @media print {
+      main, .site-footer { margin-left: 0; }
+      .site-header, .workspace-topbar { display: none !important; }
+      .hero { padding-top: 20px; }
+      .section { padding: 30px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="readingProgress"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-text"><strong>Spin Hub</strong><small>自旋电子学知识库</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开导航" aria-expanded="false">菜单</button>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#basics">01 认识自旋</a>
+        <a href="#effects">02 核心效应</a>
+        <a href="#device">03 存储器件</a>
+        <a href="#frontier">04 应用前沿</a>
+        <a class="nav-quiz" href="#quiz">知识自测 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 首屏：自旋状态交互 ===== -->
+    <section class="hero" id="top">
+      <div class="container workspace-topbar">
+        <div class="workspace-breadcrumb"><span>学习资料</span><span>/</span><strong>自旋电子学</strong></div>
+        
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">COURSE KNOWLEDGE MAP</p>
+          <h1>自旋电子学知识地图</h1>
+          <p class="hero-lead">从电子自旋到磁性存储，按照“基础概念—核心效应—存储器件—应用前沿”的路径逐步学习。</p>
+          <div class="hero-meta"><span>8 分钟阅读</span><span>4 个交互模型</span><span>5 道自测题</span></div>
+        </div>
+        <div class="spin-console" aria-label="自旋方向交互演示">
+          <div class="console-top"><span>SPIN CONTROL / 001</span><span class="live-dot">LIVE MODEL</span></div>
+          <svg class="console-canvas" viewBox="0 0 520 400" role="img" aria-label="电子自旋方向概念模型">
+            <defs>
+              <marker id="arrowMint" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#17191c"/></marker>
+            </defs>
+            <circle cx="260" cy="190" r="150" fill="#f0f5f3"/>
+            <g fill="none" stroke="#a7b0b5" stroke-opacity=".72">
+              <ellipse cx="260" cy="190" rx="168" ry="62" transform="rotate(-20 260 190)"/>
+              <ellipse cx="260" cy="190" rx="168" ry="62" transform="rotate(50 260 190)"/>
+              <circle cx="260" cy="190" r="111" stroke-dasharray="3 8"/>
+            </g>
+            <circle cx="260" cy="190" r="76" fill="#ffffff" stroke="#287462" stroke-opacity=".65"/>
+            <ellipse cx="260" cy="190" rx="75" ry="25" fill="none" stroke="#53768a" stroke-opacity=".55"/>
+            <path d="M205 166 Q260 128 315 166" fill="none" stroke="#53768a" stroke-opacity=".35"/>
+            <text x="260" y="202" text-anchor="middle" fill="#17191c" font-family="Space Grotesk" font-size="28">e⁻</text>
+            <g id="heroArrow">
+              <line x1="260" y1="190" x2="260" y2="65" stroke="#17191c" stroke-width="3" marker-end="url(#arrowMint)"/>
+              <text x="275" y="78" fill="#17191c" font-family="Space Grotesk" font-size="18">S</text>
+            </g>
+            <g fill="#53768a">
+              <circle cx="103" cy="231" r="5"/><circle cx="403" cy="104" r="5"/>
+            </g>
+            <g fill="#72787f" font-family="Space Grotesk" font-size="11" letter-spacing="1">
+              <text x="24" y="34">INTRINSIC ANGULAR MOMENTUM</text>
+              <text x="24" y="376">CONCEPT MODEL · NOT TO SCALE</text>
+            </g>
+          </svg>
+          <div class="console-controls">
+            <button class="state-btn active" data-hero-spin="up">↑ 自旋向上</button>
+            <button class="state-btn" data-hero-spin="down">↓ 自旋向下</button>
+          </div>
+          <div class="console-readout"><span>测量基矢下的状态</span><strong id="heroState">| ↑ ⟩</strong></div>
+        </div>
+      </div>
+      <div class="container hero-stats">
+        <div class="hero-stat"><strong>2</strong><span>可利用的电子属性：电荷与自旋</span></div>
+        <div class="hero-stat"><strong>1988</strong><span>巨磁阻效应被发现</span></div>
+        <div class="hero-stat"><strong>2007</strong><span>GMR 获诺贝尔物理学奖</span></div>
+        <div class="hero-stat"><strong>P / AP</strong><span>平行与反平行：两种磁化状态</span></div>
+      </div>
+    </section>
+
+    <!-- ===== 01 认识自旋 ===== -->
+    <section class="section" id="basics">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Chapter 01 · First Principle</p>
+          <h2>电子还有第二张“名片”</h2>
+          <p class="lead" style="font-size: 13px">电荷让电子参与导电，自旋让电子天然带有磁性。自旋电子学的关键，就是把后者从“材料性质”变成可操控、可读取的信息载体。</p>
+        </div>
+        <div class="dual-cards">
+          <article class="concept-card reveal">
+            <span class="card-index">PROPERTY / 01</span><span class="concept-tag">−e</span>
+            <h3>电荷：让电流发生</h3>
+            <p>电压驱动电子定向运动，形成电流。传统 CMOS 器件通过控制电荷的流动与积累，实现开关和存储。</p>
+            <span class="concept-bottom">关键词：电场 · 电流 · 电容</span>
+          </article>
+          <article class="concept-card accent reveal">
+            <span class="card-index">PROPERTY / 02</span><span class="concept-tag">↿</span>
+            <h3>自旋：让信息带磁</h3>
+            <p>自旋是电子的内禀量子属性，伴随磁矩。在磁性材料与纳米结构中，自旋方向及其集体排列可以影响电阻，也可以被电流操控。</p>
+            <span class="concept-bottom">关键词：磁矩 · 自旋流 · 角动量</span>
+          </article>
+        </div>
+        <div class="myth reveal">
+          <span class="myth-icon">!</span>
+          <div><h3>先纠正一个直觉：自旋不是“小球在自转”</h3><p>把电子想成旋转的小球可以帮助记忆，却不是严格的物理图像。自旋是量子力学中的内禀角动量；“向上 / 向下”是相对于选定测量方向的两种测量结果，不是经典小球顺、逆时针转动。</p></div>
+        </div>
+        <div class="logic-chain reveal">
+          <div class="logic-step"><span class="num" style="text-align: left">STEP 01</span><h3>写入</h3><p>用磁场、自旋极化电流或自旋轨道矩改变磁化方向。</p></div>
+          <span class="logic-arrow">→</span>
+          <div class="logic-step"><span class="num">STEP 02</span><h3>保存</h3><p>利用磁化状态的稳定性，让信息在断电后仍可保留。</p></div>
+          <span class="logic-arrow">→</span>
+          <div class="logic-step"><span class="num">STEP 03</span><h3>读出</h3><p>利用不同磁化构型对应的电阻差异，把磁信号变成电信号。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 核心效应 ===== -->
+    <section class="section on-dark effects-section" id="effects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Chapter 02 · Key Effects</p>
+          <h2>磁化方向，如何变成电阻？</h2>
+          <p class="lead" style="font-size: 13px">自旋电子学的“翻译器”是一系列自旋相关输运效应。点击切换不同效应，看看它们分别怎样读取或操控磁性。</p>
+        </div>
+        <div class="effect-tabs" role="tablist" aria-label="核心效应选择">
+          <button class="effect-tab active" role="tab" aria-selected="true" aria-controls="panel-gmr" data-effect="gmr"><span>01</span>GMR 巨磁阻</button>
+          <button class="effect-tab" role="tab" aria-selected="false" aria-controls="panel-tmr" data-effect="tmr"><span>02</span>TMR 隧穿磁阻</button>
+          <button class="effect-tab" role="tab" aria-selected="false" aria-controls="panel-stt" data-effect="stt"><span>03</span>STT 自旋转移矩</button>
+          <button class="effect-tab" role="tab" aria-selected="false" aria-controls="panel-sot" data-effect="sot"><span>04</span>SOT 自旋轨道矩</button>
+        </div>
+
+        <article class="effect-panel active" id="panel-gmr" role="tabpanel">
+          <div class="demo-box">
+            <div class="demo-title"><span>GMR MULTILAYER</span><span>可交互模型</span></div>
+            <div class="segmented"><button class="active" data-gmr="p">平行 P</button><button data-gmr="ap">反平行 AP</button></div>
+            <div class="layer-stack">
+              <div class="layer ferro"><span>铁磁层 Fe</span><span class="mag-arrow" id="gmrArrow1">↑</span></div>
+              <div class="layer spacer"><span>非磁金属层 Cr</span><span>nm</span></div>
+              <div class="layer ferro"><span>铁磁层 Fe</span><span class="mag-arrow" id="gmrArrow2">↑</span></div>
+            </div>
+            <div class="electron-flow" id="gmrFlow" aria-hidden="true"><span>电流</span><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><span>→</span></div>
+            <div class="resistance-readout"><span>相对电阻（教学示意）</span><strong id="gmrR">1.0 ×</strong><div class="meter"><i id="gmrMeter"></i></div></div>
+            <p class="demo-note">数值仅用于说明相对变化，不代表特定材料或实验结果。</p>
+          </div>
+          <div class="effect-copy">
+            <span class="mini-label">GIANT MAGNETORESISTANCE</span>
+            <h3>排列不同，散射不同</h3>
+            <p>在铁磁 / 非磁金属多层膜中，电子输运与其自旋方向、各层磁化方向的相对排列有关。平行与反平行构型的电阻不同，因而可以把微弱磁信号转换成电信号。<a class="cite" href="#ref-2">2</a></p>
+            <div class="key-point"><strong>核心应用：</strong>高灵敏度硬盘读头。1988 年 Albert Fert 与 Peter Grünberg 分别独立发现 GMR，两人因此获得 2007 年诺贝尔物理学奖。<a class="cite" href="#ref-1">1</a></div>
+            <span class="formula">MR = (R<sub>AP</sub> − R<sub>P</sub>) / R<sub>P</sub> × 100%</span>
+          </div>
+        </article>
+
+        <article class="effect-panel" id="panel-tmr" role="tabpanel" hidden>
+          <div class="demo-box">
+            <div class="demo-title"><span>MAGNETIC TUNNEL JUNCTION</span><span>量子隧穿</span></div>
+            <div class="tunnel-visual">
+              <div class="layer ferro"><span>参考层 / 铁磁体</span><span class="mag-arrow">↑</span></div>
+              <div class="tunnel-wave" aria-hidden="true"></div>
+              <div class="layer barrier"><span>超薄绝缘势垒 MgO</span><span>≈ nm</span></div>
+              <div class="tunnel-wave" aria-hidden="true"></div>
+              <div class="layer ferro"><span>自由层 / 铁磁体</span><span class="mag-arrow">↑</span></div>
+            </div>
+            <p class="demo-note">电子以一定概率穿过超薄绝缘层；隧穿概率与两侧磁化构型有关。</p>
+          </div>
+          <div class="effect-copy">
+            <span class="mini-label">TUNNELING MAGNETORESISTANCE</span>
+            <h3>隔着绝缘层，也能“读磁”</h3>
+            <p>磁性隧道结（MTJ）由两层铁磁材料夹着超薄绝缘势垒构成。电子通过量子隧穿穿过势垒；平行构型通常对应较低电阻，反平行构型通常对应较高电阻。<a class="cite" href="#ref-4">4</a></p>
+            <div class="key-point"><strong>与 GMR 的结构差异：</strong>GMR 的典型中间层是非磁金属导体，TMR 的中间层是绝缘隧穿势垒。TMR 是现代 MRAM 的重要读出机制。</div>
+            <a class="btn btn-primary btn-small" href="#device" style="margin-top:24px">进入 MTJ 实验室 ↓</a>
+          </div>
+        </article>
+
+        <article class="effect-panel" id="panel-stt" role="tabpanel" hidden>
+          <div class="demo-box">
+            <div class="demo-title"><span>SPIN-TRANSFER TORQUE</span><span>角动量转移</span></div>
+            <div class="big-arrow-flow"><span>↑ ↑ ↑</span><span class="spin-particles">● ● ●</span><span>→</span></div>
+            <div class="layer-stack">
+              <div class="layer ferro"><span>自由层：磁化可被翻转</span><span class="mag-arrow">↗</span></div>
+              <div class="layer spacer"><span>间隔层 / 隧穿层</span><span>J</span></div>
+              <div class="layer ferro"><span>参考层：提供自旋极化</span><span class="mag-arrow">↑</span></div>
+            </div>
+            <p class="demo-note">箭头强调自旋角动量的传递，不表示电子在导线中沿直线逐个碰撞。</p>
+          </div>
+          <div class="effect-copy">
+            <span class="mini-label">SPIN-TRANSFER TORQUE</span>
+            <h3>电流也能“拧动”磁矩</h3>
+            <p>电流经过磁性结构后形成自旋极化。当这些电子进入磁化方向不同的自由层时，横向自旋角动量被吸收并转移给局部磁矩，产生力矩；足够强时可使磁化翻转。<a class="cite" href="#ref-5">5</a></p>
+            <div class="key-point"><strong>从“读”走向“写”：</strong>STT 让器件不仅能用电阻读取磁状态，也能直接用电流写入磁状态，是 STT-MRAM 的核心物理基础。</div>
+          </div>
+        </article>
+
+        <article class="effect-panel" id="panel-sot" role="tabpanel" hidden>
+          <div class="demo-box">
+            <div class="demo-title"><span>SPIN-ORBIT TORQUE</span><span>电荷流 → 自旋流</span></div>
+            <div class="big-arrow-flow"><span>J<sub>c</sub></span><span>━━━━━━→</span><span>x</span></div>
+            <div class="layer-stack">
+              <div class="layer ferro"><span>铁磁层 FM</span><span class="mag-arrow">↗</span></div>
+              <div class="layer heavy"><span>重金属层 Pt / Ta / W</span><span>J<sub>s</sub> ↑</span></div>
+            </div>
+            <div class="sot-axis"><div class="axis-card"><strong>J<sub>s</sub> ↑</strong><span>横向自旋流</span></div><div class="axis-card"><strong>σ ↗</strong><span>自旋极化方向</span></div></div>
+            <p class="demo-note">方向关系为简化示意；实际效果依赖材料、界面、晶体对称性与器件几何。</p>
+          </div>
+          <div class="effect-copy">
+            <span class="mini-label">SPIN-ORBIT TORQUE</span>
+            <h3>把电荷流转换为自旋流</h3>
+            <p>在具有强自旋轨道耦合的重金属 / 铁磁双层结构中，面内电荷流可通过自旋霍尔效应与界面效应产生自旋流或自旋积累，进而对相邻磁层施加力矩。<a class="cite" href="#ref-5">5</a></p>
+            <div class="key-point"><strong>为什么重要：</strong>典型三端 SOT-MRAM 可把写入与读出路径分开，为高速、耐久写入提供一种器件方案；但无磁场翻转、单元面积和集成一致性仍是工程关注点。<a class="cite" href="#ref-3">3</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 03 MTJ 与 MRAM ===== -->
+    <section class="section device-section" id="device">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Chapter 03 · Device Laboratory</p>
+          <h2 style="font-size: 30px">一个“纳米三明治”，记住 0 和 1</h2>
+          <p class="lead" style="font-size: 13px">磁性隧道结把 TMR 读出与磁性存储结合在同一器件中。下面约定平行态 P 表示 0、反平行态 AP 表示 1，试着写入并断电。</p>
+        </div>
+        <div class="device-lab reveal">
+          <div class="device-stage">
+            <div class="lab-top"><span>MTJ CELL / 01</span><span id="powerLabel">POWER ON</span></div>
+            <div class="mtj-stack">
+              <div class="layer ferro"><span>自由层<small>FREE LAYER · 可写入</small></span><span class="mag-arrow" id="mtjArrow">↑</span></div>
+              <div class="layer barrier"><span>MgO 绝缘势垒<small>TUNNEL BARRIER</small></span><span>⇅</span></div>
+              <div class="layer ferro"><span>参考层<small>FIXED LAYER · 方向固定</small></span><span class="mag-arrow">↑</span></div>
+            </div>
+            <div class="bit-state"><span>当前构型 <b id="mtjConfig">P · 平行</b></span><span>读出机制 <b>TMR</b></span></div>
+          </div>
+          <div class="device-controls">
+            <h3 style="font-size: 30px">磁性存储单元控制台</h3>
+            <p>先选择写入状态，再断开电源，观察磁化方向与数据是否变化。</p>
+            <div class="write-buttons"><button class="write-btn active" data-mtj="p">写入 0 · 平行</button><button class="write-btn" data-mtj="ap">写入 1 · 反平行</button></div>
+            <div class="digital-readout">
+              <div class="bit-number" id="bitNumber">0</div>
+              <div class="readout-detail"><strong id="mtjStateText">低阻态 · 平行</strong><span>相对电阻（演示值）</span><span class="r-value" id="mtjResistance">R = 1.0 Rₚ</span></div>
+            </div>
+            <div class="power-row"><span id="powerMessage">电源开启：可以执行写入与读取。</span><button class="power-btn" id="powerButton">断开电源</button></div>
+            <p class="demo-note">实际器件的 0 / 1 编码约定可不同；阻值与尺寸均为教学示意。</p>
+          </div>
+        </div>
+        <div class="process-cards reveal">
+          <article class="process-card"><span class="num">01 / WRITE</span><h3>写：翻转自由层</h3><p>利用 STT 或 SOT 等电流机制，把目标磁化方向写入自由层。</p></article>
+          <article class="process-card"><span class="num">02 / STORE</span><h3>存：保持磁化方向</h3><p>依靠磁各向异性形成的能量势垒维持状态，实现非易失存储。</p></article>
+          <article class="process-card"><span class="num">03 / READ</span><h3>读：测量电阻</h3><p>用较小读电流测量 TMR，不破坏原有磁化状态。</p></article>
+        </div>
+        <div class="compare-wrap reveal">
+          <h3 style="font-size: 26px">两种 MRAM 写入路线</h3>
+          <table>
+            <thead><tr><th>对比维度</th><th>STT-MRAM</th><th>SOT-MRAM</th></tr></thead>
+            <tbody>
+              <tr><td>典型结构</td><td>两端 MTJ 单元</td><td>常见为三端单元</td></tr>
+              <tr><td>写入方式</td><td>自旋极化电流穿过 MTJ</td><td>面内电流在相邻自旋源层产生自旋流</td></tr>
+              <tr><td>读写路径</td><td>通常共用器件路径</td><td>可以在结构上分离</td></tr>
+              <tr><td>主要吸引力</td><td>单元相对紧凑，已进入商业化应用</td><td>有利于高速写入和降低写入对势垒的影响</td></tr>
+              <tr><td>工程关注点</td><td>写入电流、势垒可靠性、速度与保持的权衡</td><td>单元面积、无外磁场确定性翻转、材料与集成</td></tr>
+            </tbody>
+          </table>
+          <p class="demo-note">这是典型架构的概念比较，并非对所有器件实现的绝对分类。<a class="cite" href="#ref-3">3</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 应用与前沿 ===== -->
+    <section class="section" id="frontier">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Chapter 04 · Applications & Frontiers</p>
+          <h2 style="font-size: 30px">从硬盘读头，到新型计算</h2>
+          <p class="lead" style="font-size: 13px">自旋电子学不是单一“未来技术”：其中一些已经改变信息产业，另一些仍在实验室里接受材料、器件与系统工程的共同检验。</p>
+        </div>
+        <div class="application-grid">
+          <article class="app-card reveal"><h3>硬盘读头</h3><p>GMR 与其后的 TMR 读头把微弱磁变化转成电阻变化，推动磁存储密度提升。<a class="cite" href="#ref-1">1</a></p><span class="maturity">已商用</span></article>
+          <article class="app-card reveal"><h3>MRAM</h3><p>以磁化构型保存数据，兼具非易失、可电学读写等特点，可用于嵌入式与独立存储。<a class="cite" href="#ref-4">4</a></p><span class="maturity">已商用 · 持续演进</span></article>
+          <article class="app-card reveal"><h3>磁传感器</h3><p>将位置、角度、电流等引起的磁信号转换成电信号，服务工业、汽车与消费电子。</p><span class="maturity">已商用</span></article>
+          <article class="app-card reveal"><h3>类脑与随机计算</h3><p>利用 MTJ 的随机翻转或自旋振荡等动力学行为，探索不同于传统布尔逻辑的硬件计算。<a class="cite" href="#ref-6">6</a></p><span class="maturity research">研究探索</span></article>
+        </div>
+
+        <div class="timeline reveal" aria-label="自旋电子学发展时间轴">
+          <div class="timeline-items">
+            <article class="time-item"><span class="year">1988</span><h3>GMR 被发现</h3><p>Fert 与 Grünberg 分别独立发现巨磁阻效应。</p></article>
+            <article class="time-item"><span class="year">1996</span><h3>STT 理论提出</h3><p>Slonczewski 与 Berger 分别发展电流驱动磁化的理论。</p></article>
+            <article class="time-item"><span class="year">1997</span><h3>GMR 读头问世</h3><p>首个基于 GMR 的硬盘读头投入市场。</p></article>
+            <article class="time-item"><span class="year">2007</span><h3>诺贝尔奖</h3><p>GMR 的发现获得诺贝尔物理学奖。</p></article>
+            <article class="time-item"><span class="year">NOW</span><h3>多元发展</h3><p>MRAM 商用，SOT、反铁磁与类脑方向持续探索。</p></article>
+          </div>
+        </div>
+
+        <div class="frontier-head reveal"><h3>下一站，可能在哪里？</h3><p style="font-size: 12px">前沿方向的价值不只在“更快”，也在于提供新的信息载体、器件功能与计算架构。</p></div>
+        <div class="frontier-grid">
+          <article class="frontier-card reveal"><span class="f-no">FRONTIER / 01</span><h4>反铁磁自旋电子学</h4><p>反铁磁体宏观净磁矩很小，具有抗外磁扰动和高速动力学等潜力，有望用于高密度、太赫兹频段器件。</p><div class="challenge"><strong>待解决：</strong>如何高效、可靠且低功耗地写入与读出反铁磁序。</div></article>
+          <article class="frontier-card reveal"><span class="f-no">FRONTIER / 02</span><h4>赛道存储与磁畴壁</h4><p>让磁畴壁在纳米线中移动，数据可以像“赛车”一样经过读写位置，探索三维高密度存储。<a class="cite" href="#ref-7">7</a></p><div class="challenge"><strong>待解决：</strong>畴壁运动的一致性、缺陷影响、低阈值驱动与规模集成。</div></article>
+          <article class="frontier-card reveal"><span class="f-no">FRONTIER / 03</span><h4>斯格明子</h4><p>一类具有拓扑保护的纳米尺度磁织构，可作为新型信息载体，连接拓扑磁学与低功耗器件研究。</p><div class="challenge"><strong>待解决：</strong>室温稳定、可控产生与删除、精确驱动及可靠电学检测。</div></article>
+          <article class="frontier-card reveal"><span class="f-no">FRONTIER / 04</span><h4>自旋神经形态器件</h4><p>利用磁化动力学、器件间耦合和随机性模拟突触或神经元功能，探索存内与类脑计算。<a class="cite" href="#ref-6">6</a></p><div class="challenge"><strong>待解决：</strong>器件差异、阵列互联、算法协同和系统级能效验证。</div></article>
+        </div>
+        <div class="reality-check reveal"><strong>理性看待“低功耗”：</strong>非易失不等于零功耗，器件优势也不自动等于整机优势。真实比较还需计入读写电路、互连、外围 CMOS、制造成本与具体工作负载。</div>
+      </div>
+    </section>
+
+    <!-- ===== 知识自测 ===== -->
+    <section class="section on-dark quiz-section" id="quiz">
+      <div class="container quiz-layout">
+        <div class="quiz-intro reveal"><p class="eyebrow">Knowledge Check</p><h2>自旋，<br>你真的懂了吗？</h2><p>5 道快速选择题，每题作答后都有解释。完成自测，检查你是否掌握了“写、存、读”的主线。</p><span class="quiz-badge">NO PRESSURE · JUST PHYSICS</span></div>
+        <div class="quiz-card reveal">
+          <div id="quizBody">
+            <div class="quiz-meta"><span id="quizCount">QUESTION 01 / 05</span><span id="quizScore">SCORE 00</span></div>
+            <div class="quiz-progress"><i id="quizProgress" style="width:20%"></i></div>
+            <h3 class="question" id="questionText"></h3>
+            <div class="answers" id="answerList"></div>
+            <div class="explanation" id="explanation"></div>
+            <button class="btn btn-primary btn-small quiz-next" id="nextQuestion">下一题 →</button>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <div class="score-ring" id="scoreRing">0 / 5</div><h3 id="resultTitle">完成自测</h3><p id="resultText"></p><button class="btn btn-primary btn-small" id="restartQuiz">再测一次 ↻</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 总结与参考文献 ===== -->
+    <section class="section" id="summary">
+      <div class="container">
+        <div class="takeaway">
+          <div class="reveal"><p class="eyebrow">Takeaway</p><h2>总结</h2><p class="lead">如果只用一条主线概括：自旋电子学是在电荷之外，利用自旋及其磁矩来完成信息的写入、保存与读出。</p></div>
+          <ol class="takeaway-list reveal">
+            <li><strong>自旋是内禀量子属性，不是机械自转。</strong><span>它伴随角动量与磁矩，可通过量子测量和磁输运展现作用。</span></li>
+            <li><strong>GMR 与 TMR 都能把磁化构型转成电阻差异。</strong><span>前者典型采用非磁金属间隔层，后者采用超薄绝缘势垒。</span></li>
+            <li><strong>STT 与 SOT 让电流可以写入磁状态。</strong><span>它们分别提供自旋角动量转移和电荷流—自旋流转换的实现路径。</span></li>
+            <li><strong>MTJ 是现代自旋存储的重要基本单元。</strong><span>自由层负责保存，参考层提供比较基准，TMR 负责读出。</span></li>
+            <li><strong>“已商用”与“研究前沿”要区分。</strong><span>GMR 读头与 MRAM 已落地，反铁磁、斯格明子和类脑计算仍在发展。</span></li>
+          </ol>
+        </div>
+
+        <div class="references reveal">
+          <p class="eyebrow">References</p><h3>参考资料与延伸阅读</h3><p class="ref-intro">优先选取诺贝尔奖官网、NIST 与 IBM Research 等来源。页面模型为教学简化，示意图不按比例；引用编号与正文对应。</p>
+          <ol class="ref-list">
+            <li id="ref-1"><a href="https://www.nobelprize.org/prizes/physics/2007/press-release/" target="_blank" rel="noopener"><span class="ref-no">[01]</span><span><span class="ref-title">The 2007 Nobel Prize in Physics — Press release</span><span class="ref-source">NobelPrize.org · GMR 发现与硬盘读头</span></span><span class="ref-arrow">↗</span></a></li>
+            <li id="ref-2"><a href="https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2007-4.pdf" target="_blank" rel="noopener"><span class="ref-no">[02]</span><span><span class="ref-title">Scientific Background: The Discovery of Giant Magnetoresistance</span><span class="ref-source">The Royal Swedish Academy of Sciences</span></span><span class="ref-arrow">↗</span></a></li>
+            <li id="ref-3"><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=921333" target="_blank" rel="noopener"><span class="ref-no">[03]</span><span><span class="ref-title">Special Issue on Spintronics</span><span class="ref-source">Proceedings of the IEEE / NIST · 综述与 MRAM 路线</span></span><span class="ref-arrow">↗</span></a></li>
+            <li id="ref-4"><a href="https://www.nist.gov/programs-projects/magnetic-random-access-memory" target="_blank" rel="noopener"><span class="ref-no">[04]</span><span><span class="ref-title">Magnetic Random Access Memory</span><span class="ref-source">NIST · MTJ、TMR 与 STT-MRAM</span></span><span class="ref-arrow">↗</span></a></li>
+            <li id="ref-5"><a href="https://www.nist.gov/programs-projects/theory-spin-orbit-torque" target="_blank" rel="noopener"><span class="ref-no">[05]</span><span><span class="ref-title">Theory of Spin-Orbit Torque</span><span class="ref-source">NIST · STT、SOT 与磁化操控</span></span><span class="ref-arrow">↗</span></a></li>
+            <li id="ref-6"><a href="https://www.nist.gov/programs-projects/spintronics-neuromorphic-computing" target="_blank" rel="noopener"><span class="ref-no">[06]</span><span><span class="ref-title">Spintronics for Neuromorphic Computing</span><span class="ref-source">NIST · 随机计算与自旋振荡器</span></span><span class="ref-arrow">↗</span></a></li>
+            <li id="ref-7"><a href="https://research.ibm.com/publications/magnetic-racetrack-memory-from-physics-to-the-cusp-of-applications-within-a-decade" target="_blank" rel="noopener"><span class="ref-no">[07]</span><span><span class="ref-title">Magnetic Racetrack Memory: From Physics to the Cusp of Applications</span><span class="ref-source">IBM Research / Proceedings of the IEEE · 2020</span></span><span class="ref-arrow">↗</span></a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap"><div><br></div><div class="footer-actions"><a class="footer-btn" href="#top">回到顶部 ↑</a></div></div>
+  </footer>
+
+  <script>
+    // 阅读进度、导航与进入动画
+    const header = document.getElementById('siteHeader');
+    const progress = document.getElementById('readingProgress');
+    const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+      let current = '';
+      document.querySelectorAll('main section[id]').forEach(section => {
+        if (y >= section.offsetTop - 160) current = section.id;
+      });
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: .08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      document.body.classList.toggle('menu-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '菜单';
+    });
+    navAnchors.forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open'); document.body.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.textContent = '菜单';
+    }));
+
+    // 首屏自旋状态
+    const heroState = document.getElementById('heroState');
+    const heroArrow = document.getElementById('heroArrow');
+    document.querySelectorAll('[data-hero-spin]').forEach(btn => btn.addEventListener('click', () => {
+      const isUp = btn.dataset.heroSpin === 'up';
+      document.querySelectorAll('[data-hero-spin]').forEach(b => b.classList.toggle('active', b === btn));
+      heroState.textContent = isUp ? '| ↑ ⟩' : '| ↓ ⟩';
+      heroArrow.setAttribute('transform', isUp ? 'rotate(0 260 190)' : 'rotate(180 260 190)');
+    }));
+
+    // 核心效应选项卡
+    document.querySelectorAll('.effect-tab').forEach(tab => tab.addEventListener('click', () => {
+      const name = tab.dataset.effect;
+      document.querySelectorAll('.effect-tab').forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active); t.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.effect-panel').forEach(panel => {
+        const active = panel.id === 'panel-' + name;
+        panel.classList.toggle('active', active); panel.hidden = !active;
+      });
+    }));
+
+    // GMR 平行 / 反平行演示
+    const gmrR = document.getElementById('gmrR');
+    const gmrMeter = document.getElementById('gmrMeter');
+    const gmrArrow2 = document.getElementById('gmrArrow2');
+    const gmrFlow = document.getElementById('gmrFlow');
+    document.querySelectorAll('[data-gmr]').forEach(btn => btn.addEventListener('click', () => {
+      const parallel = btn.dataset.gmr === 'p';
+      document.querySelectorAll('[data-gmr]').forEach(b => b.classList.toggle('active', b === btn));
+      gmrArrow2.classList.toggle('down', !parallel);
+      gmrFlow.classList.toggle('scattering', !parallel);
+      gmrR.textContent = parallel ? '1.0 ×' : '1.8 ×';
+      gmrMeter.style.width = parallel ? '42%' : '82%';
+      gmrMeter.style.background = parallel ? 'var(--mint)' : 'var(--red)';
+    }));
+
+    // MTJ 写入与断电演示
+    let mtjState = 'p';
+    let powerOn = true;
+    const mtjArrow = document.getElementById('mtjArrow');
+    const bitNumber = document.getElementById('bitNumber');
+    const mtjConfig = document.getElementById('mtjConfig');
+    const mtjStateText = document.getElementById('mtjStateText');
+    const mtjResistance = document.getElementById('mtjResistance');
+    const powerButton = document.getElementById('powerButton');
+    const powerLabel = document.getElementById('powerLabel');
+    const powerMessage = document.getElementById('powerMessage');
+    function renderMtj() {
+      const parallel = mtjState === 'p';
+      mtjArrow.classList.toggle('down', !parallel);
+      bitNumber.textContent = parallel ? '0' : '1';
+      mtjConfig.textContent = parallel ? 'P · 平行' : 'AP · 反平行';
+      mtjStateText.textContent = parallel ? '低阻态 · 平行' : '高阻态 · 反平行';
+      mtjResistance.textContent = parallel ? 'R = 1.0 Rₚ' : 'R = 2.0 Rₚ';
+      document.querySelectorAll('[data-mtj]').forEach(b => b.classList.toggle('active', b.dataset.mtj === mtjState));
+      powerButton.textContent = powerOn ? '断开电源' : '接通电源';
+      powerButton.classList.toggle('off', !powerOn);
+      powerLabel.textContent = powerOn ? 'POWER ON' : 'POWER OFF';
+      powerMessage.textContent = powerOn ? '电源开启：可以执行写入与读取。' : '电源已断开：磁化方向与数据保持不变。';
+    }
+    document.querySelectorAll('[data-mtj]').forEach(btn => btn.addEventListener('click', () => {
+      if (!powerOn) { powerMessage.textContent = '当前已断电，不能直接写入；磁化状态仍被保留。'; return; }
+      mtjState = btn.dataset.mtj; renderMtj();
+    }));
+    powerButton.addEventListener('click', () => { powerOn = !powerOn; renderMtj(); });
+    renderMtj();
+
+    // 五题知识自测
+    const questions = [
+      { q: '自旋电子学相比传统电子学，额外重点利用了电子的哪种属性？', options: ['电子的质量', '电子的自旋', '电子的颜色', '电子的化学价'], answer: 1, explain: '自旋电子学在电荷之外利用电子自旋及其磁矩，实现信息的写入、保存与读出。' },
+      { q: '在典型磁性隧道结中，平行（P）与反平行（AP）构型通常对应怎样的电阻关系？', options: ['P 低阻、AP 高阻', 'P 高阻、AP 低阻', '两者电阻永远相同', '电阻只由温度决定'], answer: 0, explain: '典型 MTJ 中平行构型的隧穿概率较大、电阻较低；反平行构型电阻较高，这就是 TMR 读出的基础。' },
+      { q: 'STT-MRAM 中，电流写入磁状态的核心物理图像是什么？', options: ['把电子全部加热蒸发', '只改变导线颜色', '自旋角动量转移对自由层施加力矩', '永久切断所有电流'], answer: 2, explain: '自旋极化电流将角动量转移给自由层磁矩，产生自旋转移矩，足够强时可驱动磁化翻转。' },
+      { q: '断开 MRAM 单元电源后，理想情况下已写入的信息会怎样？', options: ['立即全部消失', '变成随机模拟信号', '因磁化状态保持而继续保留', '必须转移到机械硬盘'], answer: 2, explain: 'MRAM 依靠磁化状态的稳定性保存信息，具有非易失性；实际保持能力取决于器件能量势垒与工作环境。' },
+      { q: '下列关于“电子自旋”的表述，哪一项最严谨？', options: ['电子就是一颗经典小球在自转', '自旋是电子的内禀量子角动量', '自旋向上代表电子带正电', '自旋与磁矩毫无关系'], answer: 1, explain: '自旋是内禀量子属性并伴随磁矩。“旋转小球”仅是直觉类比，不能当作严格物理图像。' }
+    ];
+    let qIndex = 0, score = 0, answered = false;
+    const questionText = document.getElementById('questionText');
+    const answerList = document.getElementById('answerList');
+    const explanation = document.getElementById('explanation');
+    const nextQuestion = document.getElementById('nextQuestion');
+    function renderQuestion() {
+      answered = false;
+      const item = questions[qIndex];
+      document.getElementById('quizCount').textContent = `QUESTION ${String(qIndex + 1).padStart(2, '0')} / 05`;
+      document.getElementById('quizScore').textContent = `SCORE ${String(score).padStart(2, '0')}`;
+      document.getElementById('quizProgress').style.width = ((qIndex + 1) / questions.length * 100) + '%';
+      questionText.textContent = item.q;
+      answerList.innerHTML = '';
+      item.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.innerHTML = `<span class="letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
+        btn.addEventListener('click', () => chooseAnswer(index));
+        answerList.appendChild(btn);
+      });
+      explanation.classList.remove('show'); nextQuestion.classList.remove('show');
+    }
+    function chooseAnswer(index) {
+      if (answered) return;
+      answered = true;
+      const item = questions[qIndex];
+      const correct = index === item.answer;
+      if (correct) score++;
+      [...answerList.children].forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.answer) btn.classList.add('correct');
+        if (i === index && !correct) btn.classList.add('wrong');
+      });
+      explanation.textContent = (correct ? '回答正确。' : '再看一下关键点。') + item.explain;
+      explanation.classList.add('show');
+      document.getElementById('quizScore').textContent = `SCORE ${String(score).padStart(2, '0')}`;
+      nextQuestion.textContent = qIndex === questions.length - 1 ? '查看结果 →' : '下一题 →';
+      nextQuestion.classList.add('show');
+    }
+    nextQuestion.addEventListener('click', () => {
+      if (qIndex < questions.length - 1) { qIndex++; renderQuestion(); return; }
+      document.getElementById('quizBody').style.display = 'none';
+      document.getElementById('quizResult').classList.add('show');
+      document.getElementById('scoreRing').textContent = `${score} / 5`;
+      const title = score === 5 ? '漂亮，主线已掌握！' : score >= 3 ? '不错，再巩固一下！' : '回到实验，再玩一次！';
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultText').textContent = score === 5 ? '你已经理解自旋电子学“写入—保存—读出”的核心逻辑。' : '建议重点回顾 GMR / TMR 的电阻差异，以及 STT 的角动量转移图像。';
+    });
+    document.getElementById('restartQuiz').addEventListener('click', () => {
+      qIndex = 0; score = 0;
+      document.getElementById('quizBody').style.display = 'block';
+      document.getElementById('quizResult').classList.remove('show');
+      renderQuestion();
+    });
+    renderQuestion();
+
+    const printPage = document.getElementById('printPage');
+    if (printPage) printPage.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
